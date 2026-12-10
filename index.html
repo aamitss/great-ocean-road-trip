@@ -255,6 +255,41 @@ h1{font-weight:800;font-size:27px;line-height:1.1;letter-spacing:-.02em;margin-t
 
 .foot{font-size:12px;line-height:1.5;color:var(--muted2);margin:22px 2px 0;padding-top:14px;border-top:1px solid var(--line)}
 .foot p + p{margin-top:6px}
+
+/* trip dates */
+.when{background:#fff;border-radius:16px;box-shadow:0 1px 0 #e3d9cb;padding:12px 12px 14px;margin-top:14px}
+.when-top{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.when-lab{flex:1;min-width:0;cursor:pointer}
+.when-k{display:block;font-weight:700;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.when-v{display:block;font-weight:800;font-size:20px;line-height:1.15;letter-spacing:-.02em;margin-top:3px}
+.start-reset{min-height:44px;padding:0 14px;border-radius:20px;font-weight:700;font-size:13px;color:var(--blue);background:#fff;box-shadow:inset 0 0 0 1.5px var(--blue);flex:none}
+.start-reset:disabled{opacity:.4}
+.when-in{display:block;width:100%;margin-top:10px;min-height:48px;border:0;border-radius:12px;background:#eef3f5;padding:0 12px;font:inherit;font-weight:700;font-size:16px;color:var(--ink);color-scheme:light}
+.when-help{margin-top:8px}
+.when-warns{margin-top:8px}
+.when-warns:empty{display:none}
+.when-mini{display:flex;align-items:center;gap:8px;max-width:560px;margin:0 auto;padding:0 16px 8px}
+.when-mini label{flex:1;display:flex;align-items:center;gap:8px;min-width:0;font-weight:700;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--accent)}
+.when-mini .start-date{flex:1;min-width:0;width:100%;min-height:44px;border:0;border-radius:12px;background:#fff;box-shadow:0 1px 0 #e3d9cb;padding:0 8px;font:inherit;font-weight:700;font-size:16px;color:var(--ink);letter-spacing:0;text-transform:none;color-scheme:light}
+.when-mini .start-reset{border-radius:12px;background:#fff;box-shadow:0 1px 0 #e3d9cb}
+.when-mini-warn{max-width:560px;margin:0 auto;padding:0 16px 12px}
+.when-mini-warn:empty,.when-mini-warn[hidden]{display:none}
+.clashlink{display:block;background:#fbf6ee;border:1px solid #f0e2cc;border-radius:12px;padding:9px 11px;font-size:12.5px;line-height:1.4;font-weight:700;color:#6a4e22;text-decoration:none}
+.hdr .ttl.stack{display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1.05;white-space:normal}
+.hdr .ttl.stack small{display:block;font-weight:800;font-size:12px;color:var(--accent);margin-top:2px;letter-spacing:0}
+.chip{height:auto;min-height:48px;padding:6px 1px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;gap:3px;flex:1 1 0;min-width:0}
+.chip .cd{font-weight:700;font-size:10px;letter-spacing:.01em}
+.grow .gd{display:block;font-weight:800;font-size:12.5px;line-height:1.25;font-style:normal;color:var(--blue);margin-top:2px}
+.hero .ht .hdate{display:block;font-weight:800;font-size:13px;letter-spacing:.01em;color:var(--gold);margin-bottom:4px}
+.clash{margin-top:8px;background:#fbf6ee;border:1px solid #f0e2cc;border-radius:12px;padding:9px 11px;font-size:12.5px;line-height:1.45;color:#6a4e22}
+.clash[hidden]{display:none}
+.clash p+p{margin-top:6px}
+.dayclash{margin-top:10px}
+.brow{flex-wrap:wrap}
+.brow>.clash{flex:1 0 100%;margin:2px 8px 8px 46px}
+.clash-tag{display:inline-block;margin-left:4px;font-weight:700;font-size:11px;color:#7a4e22;background:#f3e2c9;border-radius:5px;padding:2px 6px;vertical-align:1px}
+.clash-tag[hidden]{display:none}
+
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @media (max-width:360px){.metrics{grid-template-columns:1fr 1fr}.metrics .metric:nth-child(2){grid-column:1 / -1;order:-1}.metric b{font-size:17px}}
 </style>
@@ -282,9 +317,22 @@ h1{font-weight:800;font-size:27px;line-height:1.1;letter-spacing:-.02em;margin-t
 <section class="view" id="view-trip" aria-labelledby="trip-h">
   <header class="hdr"><div class="hdr-in"><span class="ttl">Trip</span><span class="sm">Coastal Tabs</span></div></header>
   <div class="wrap">
-    <div class="eyebrow">7 days · 2 travelers · Dates not set · Tesla with FSD · car-camping</div>
+    <div class="eyebrow">7 days · 2 travelers · <span id="trip-when">Fri 25 Dec – Thu 31 Dec</span> · Tesla with FSD · car-camping</div>
     <h1 id="trip-h">Sydney to the Twelve Apostles</h1>
     <div class="sub">for Amit and his wife</div>
+
+    <div class="when">
+      <div class="when-top">
+        <label class="when-lab" for="start-date">
+          <span class="when-k">Trip starts</span>
+          <span class="when-v" id="start-label">Fri 25 Dec</span>
+        </label>
+        <button class="start-reset" type="button">Reset</button>
+      </div>
+      <input class="when-in start-date" id="start-date" type="date" value="2026-12-25" aria-describedby="when-help">
+      <p class="small when-help" id="when-help">Days 1–7 run Fri 25 Dec – Thu 31 Dec. Saved on this device.</p>
+      <div class="when-warns" id="when-warns"></div>
+    </div>
 
     <div class="metrics">
       <div class="metric"><b>~550 km</b><span>Longest days</span><em>Days 1 and 7, plus charges</em></div>
@@ -352,13 +400,18 @@ h1{font-weight:800;font-size:27px;line-height:1.1;letter-spacing:-.02em;margin-t
   <header class="hdr">
     <div class="hdr-in">
       <a class="lnk" href="#trip"><svg class="i"><use href="#back"/></svg>Trip</a>
-      <span class="ttl" id="day-ttl" aria-live="polite">Day 1 of 7</span>
+      <span class="ttl stack" id="day-ttl" aria-live="polite">Day 1 of 7<small id="day-date">Fri 25 Dec</small></span>
       <span class="daynav">
         <button class="rbtn" type="button" id="day-prev" aria-label="Previous day"><svg class="i"><use href="#back"/></svg></button>
         <button class="rbtn" type="button" id="day-next" aria-label="Next day"><svg class="i"><use href="#chev"/></svg></button>
       </span>
     </div>
     <nav class="chips" aria-label="Choose a day" id="day-chips"></nav>
+    <div class="when-mini">
+      <label>Starts<input class="start-date" type="date" value="2026-12-25" aria-label="Trip start date"></label>
+      <button class="start-reset" type="button">Reset</button>
+    </div>
+    <div class="when-mini-warn" id="when-warns-days" hidden></div>
   </header>
   <div class="wrap" id="days-body"></div>
 </section>
@@ -791,12 +844,63 @@ var BOOK = [
   ]}
 ];
 
+
+/* ---------- trip dates ---------- */
+var DEFAULT_START = "2026-12-25";
+var DATE_KEY = "gor-trip-start-v1";
+var WD = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+var MO = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+/* Chris’s dinner: Wed–Sun. Cape Otway Lightstation: Fri–Tue. JS getDay: Sun=0 … Sat=6. */
+var OPEN = {
+  chriss: { 0: 1, 3: 1, 4: 1, 5: 1, 6: 1 },
+  otway: { 0: 1, 1: 1, 2: 1, 5: 1, 6: 1 }
+};
+
+function parseISO(s) {
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || "");
+  if (!m) return null;
+  var d = new Date(+m[1], +m[2] - 1, +m[3]);
+  if (d.getFullYear() !== +m[1] || d.getMonth() !== +m[2] - 1 || d.getDate() !== +m[3]) return null;
+  return d;
+}
+function toISO(d) {
+  var m = d.getMonth() + 1, day = d.getDate();
+  return d.getFullYear() + "-" + (m < 10 ? "0" : "") + m + "-" + (day < 10 ? "0" : "") + day;
+}
+function fmt(d) { return WD[d.getDay()] + " " + d.getDate() + " " + MO[d.getMonth()]; }
+function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+function loadStart() {
+  var saved = "";
+  try { saved = localStorage.getItem(DATE_KEY) || ""; } catch (e) { saved = ""; }
+  return parseISO(saved) || parseISO(DEFAULT_START);
+}
+var startDate = loadStart();
+function dayDate(n) { return addDays(startDate, n - 1); }
+
+function closedMsg(id) {
+  var d = dayDate(3);
+  if (OPEN[id][d.getDay()]) return "";
+  if (id === "chriss") {
+    return "Night 3 is " + fmt(d) + ". Dinner at Chris’s Beacon Point is Wednesday–Sunday only, so that evening is outside those days.";
+  }
+  var d4 = dayDate(4);
+  var msg = "Day 3 is " + fmt(d) + ". Cape Otway Lightstation is open Friday–Tuesday only, so it would be closed that day.";
+  if (OPEN.otway[d4.getDay()]) msg += " You could visit on the morning of Day 4 (" + fmt(d4) + ") instead, when it is open.";
+  else msg += " The morning of Day 4 (" + fmt(d4) + ") is outside those days as well.";
+  return msg;
+}
+function hoursClashId(text) {
+  if (text.indexOf("Cape Otway") !== -1) return "otway";
+  if (text.indexOf("Chris") !== -1 && (text.indexOf("Wednesday") !== -1 || text.indexOf("Wed") !== -1 || text.indexOf("Dinner") !== -1 || text.indexOf("dinner") !== -1)) return "chriss";
+  return "";
+}
+
 /* ================= RENDER ================= */
 function $(id) { return document.getElementById(id); }
 
 /* Trip: glance */
 $("glance").innerHTML = DAYS.map(function (d) {
-  return '<li><a class="grow' + (d.n === 4 ? " hl" : "") + '" href="#days-' + d.n + '" aria-label="Day ' + d.n + ": " + esc(d.glance.r) + '"><span class="d">' + d.n + '</span><span class="x"><b>' + esc(d.glance.r) + "</b><em>" + esc(d.glance.m) + " · " + esc(d.glance.s) + "</em></span>" + ic("chev") + "</a></li>";
+  return '<li><a class="grow' + (d.n === 4 ? " hl" : "") + '" href="#days-' + d.n + '" aria-label="Day ' + d.n + ": " + esc(d.glance.r) + '"><span class="d">' + d.n + '</span><span class="x"><b>' + esc(d.glance.r) + '</b><span class="gd" data-dn="' + d.n + '"></span><em>' + esc(d.glance.m) + " · " + esc(d.glance.s) + "</em></span>" + ic("chev") + "</a></li>";
 }).join("");
 $("overview-maps").innerHTML = btn({ u: U.overviewMaps, l: "Open in Google Maps", m: "google" });
 
@@ -807,7 +911,9 @@ var TREATS = [
   { k: "Optional", t: "Cape Otway Lightstation", p: "Open Friday–Tuesday 9:30 am–4:30 pm (last entry 4:00 pm); tickets on arrival. Tower climbs are currently unavailable because of heritage works. Discounted general admission is listed on the Lightstation site (adult $11 at the time of writing).", b: [{ u: U.lightstation, l: "Ticket info", i: "ticket", g: 1 }, { go: "#days-3", l: "Day 3", i: "cal", g: 1 }] }
 ];
 $("treats").innerHTML = TREATS.map(function (t) {
-  return '<div class="card"><h4>' + esc(t.k) + "</h4><h3>" + esc(t.t) + '</h3><p class="p">' + esc(t.p) + "</p>" + btns(t.b) + "</div>";
+  var hid = hoursClashId(t.t + " " + t.p);
+  return '<div class="card"><h4>' + esc(t.k) + "</h4><h3>" + esc(t.t) + '</h3><p class="p">' + esc(t.p) + "</p>" +
+    (hid ? '<p class="clash" data-clash="' + hid + '" hidden></p>' : "") + btns(t.b) + "</div>";
 }).join("");
 
 function srcList(onlyCharge) {
@@ -820,19 +926,21 @@ $("sources-charge").innerHTML = srcList(true);
 
 /* Days */
 $("day-chips").innerHTML = DAYS.map(function (d) {
-  return '<button class="chip" type="button" data-day="' + d.n + '" aria-label="Day ' + d.n + '">' + d.n + "</button>";
+  return '<button class="chip" type="button" data-day="' + d.n + '" aria-label="Day ' + d.n + '"><span class="cn">' + d.n + '</span><span class="cd" data-dn="' + d.n + '"></span></button>';
 }).join("");
 
 $("days-body").innerHTML = DAYS.map(function (d) {
   var hero = d.photos.length
-    ? '<div class="hero"><img src="' + MEDIA[d.photos[0].src] + '" width="' + d.photos[0].w + '" height="' + d.photos[0].h + '" alt="' + esc(d.photos[0].alt) + '" decoding="async"><div class="ov"></div><div class="ht"><small>' + esc(d.kicker) + "</small><div>" + esc(d.title) + "</div></div></div>" +
+    ? '<div class="hero"><img src="' + MEDIA[d.photos[0].src] + '" width="' + d.photos[0].w + '" height="' + d.photos[0].h + '" alt="' + esc(d.photos[0].alt) + '" decoding="async"><div class="ov"></div><div class="ht"><span class="hdate" data-dn="' + d.n + '"></span><small>' + esc(d.kicker) + "</small><div>" + esc(d.title) + "</div></div></div>" +
       '<p class="herocap">' + esc(d.photos[0].cap) + "</p>"
-    : '<div class="hero plain"><div class="ht"><small>' + esc(d.kicker) + "</small><div>" + esc(d.title) + "</div></div></div>";
+    : '<div class="hero plain"><div class="ht"><span class="hdate" data-dn="' + d.n + '"></span><small>' + esc(d.kicker) + "</small><div>" + esc(d.title) + "</div></div></div>";
   var stops = d.stops.map(function (s, i) {
     var id = "st-" + d.n + "-" + (i + 1);
     var open = !!s.open;
-    return '<li class="stop k-' + s.k + (open ? " open" : "") + '"><button class="stop-h" type="button" aria-expanded="' + open + '" aria-controls="' + id + '"><span class="n">' + (i + 1) + '</span><span class="x"><b>' + esc(s.t) + "</b><em>" + esc(s.e) + "</em></span>" +
+    var hid = hoursClashId(s.t + " " + s.e);
+    return '<li class="stop k-' + s.k + (open ? " open" : "") + '"><button class="stop-h" type="button" aria-expanded="' + open + '" aria-controls="' + id + '"><span class="n">' + (i + 1) + '</span><span class="x"><b>' + esc(s.t) + "</b><em>" + esc(s.e) + (hid ? ' <span class="clash-tag" data-clash-tag="' + hid + '" hidden>Closed that day</span>' : "") + "</em></span>" +
       '<svg class="i chev" aria-hidden="true"><use href="#chevd"/></svg></button><div class="stop-b" id="' + id + '"' + (open ? "" : " hidden") + ">" +
+      (hid ? '<p class="clash" data-clash="' + hid + '" hidden></p>' : "") +
       s.p.map(function (p) { return "<p>" + esc(p) + "</p>"; }).join("") + btns(s.b || [maps(d.maps)]) + "</div></li>";
   }).join("");
   var gallery = d.photos.slice(1).map(function (p, i, arr) { return figure(p, arr.length === 1 || (arr.length % 2 === 1 && i === arr.length - 1)); }).join("");
@@ -843,6 +951,7 @@ $("days-body").innerHTML = DAYS.map(function (d) {
     '<p class="route">' + esc(d.route) + "</p>" +
     '<div class="facts"><div class="fact"><small>Drive</small><b>' + esc(d.driveB) + "</b><em>" + esc(d.driveE) + '</em></div><div class="fact"><small>Overnight</small><b>' + esc(d.stayB) + "</b><em>" + esc(d.stayE) + "</em></div></div>" +
     (d.alert ? '<div class="alert">' + ic("alert") + "<span>" + esc(d.alert) + "</span></div>" : "") +
+    (d.n === 3 ? '<div class="clash dayclash" id="day3-clash" hidden></div>' : "") +
     btns([maps(d.maps)].concat(d.book)) +
     '<div class="sect">Stops <span>Tap to expand</span></div>' +
     '<ol class="stops">' + stops + "</ol>" +
@@ -852,7 +961,12 @@ $("days-body").innerHTML = DAYS.map(function (d) {
     btns([maps(d.maps)]) +
     (gallery ? '<div class="sect">Photos</div><div class="gallery">' + gallery + "</div>" : "") +
     '<div class="card" style="margin-top:18px;padding:2px 14px"><button class="more-h" type="button" aria-expanded="false" aria-controls="' + notesId + '"><span>Full day notes</span><svg class="i chev" aria-hidden="true"><use href="#chevd"/></svg></button>' +
-    '<div id="' + notesId + '" hidden style="padding-bottom:14px">' + d.notes.map(function (n) { return "<h4>" + esc(n.h) + '</h4><p class="p">' + esc(n.t) + "</p>"; }).join("") + "</div></div>" +
+    '<div id="' + notesId + '" hidden style="padding-bottom:14px">' + d.notes.map(function (n) {
+      var nid = "";
+      if (n.t.indexOf("Cape Otway Lightstation") !== -1 && n.t.indexOf("Friday") !== -1) nid = "otway";
+      else if (n.t.indexOf("Chris") !== -1 && n.t.indexOf("Wednesday") !== -1) nid = "chriss";
+      return "<h4>" + esc(n.h) + '</h4><p class="p">' + esc(n.t) + "</p>" + (nid ? '<p class="clash" data-clash="' + nid + '" hidden></p>' : "");
+    }).join("") + "</div></div>" +
     '<div class="daypager"><a class="btn ghost" href="#days-' + prev + '">' + ic("back") + "Day " + prev + '</a><a class="btn" href="#days-' + next + '">Day ' + next + ic("chev") + "</a></div>" +
     "</article>";
 }).join("");
@@ -887,7 +1001,9 @@ $("book-list").innerHTML = BOOK.map(function (grp, gi) {
     TOTAL++;
     var id = "bk-" + r.key;
     return '<li class="brow" data-f="' + grp.f + '"><label for="' + id + '"><span class="cbw"><input class="cb" type="checkbox" id="' + id + '" data-book="' + r.key + '"></span><span class="x"><span class="k">' + esc(r.k) + ' <span class="tag ' + r.tag[0] + '">' + esc(r.tag[1]) + "</span></span><b>" + esc(r.t) + "</b><em>" + esc(r.e) + "</em></span></label>" +
-      '<a class="bbtn' + (r.gh ? " ghost" : "") + '" href="' + esc(r.u) + '" target="_blank" rel="noopener" aria-label="' + esc(r.l + ": " + r.t) + '">' + mk(r.m) + "<span>" + esc(r.l) + "</span></a></li>";
+      '<a class="bbtn' + (r.gh ? " ghost" : "") + '" href="' + esc(r.u) + '" target="_blank" rel="noopener" aria-label="' + esc(r.l + ": " + r.t) + '">' + mk(r.m) + "<span>" + esc(r.l) + "</span></a>" +
+      ((r.key === "chriss-opentable" || r.key === "lightstation") ? '<p class="clash" data-clash="' + (r.key === "lightstation" ? "otway" : "chriss") + '" hidden></p>' : "") +
+      "</li>";
   }).join("") + "</ul></div>";
 }).join("");
 
@@ -959,7 +1075,8 @@ function showDay(n) {
   currentDay = n;
   document.querySelectorAll("article.day").forEach(function (a) { a.hidden = +a.dataset.day !== n; });
   document.querySelectorAll(".chip").forEach(function (c) { c.setAttribute("aria-current", String(+c.dataset.day === n)); });
-  $("day-ttl").textContent = "Day " + n + " of 7";
+  $("day-ttl").innerHTML = "Day " + n + ' of 7<small id="day-date">' + esc(fmt(dayDate(n))) + "</small>";
+  if (typeof applyDates === "function") applyDates();
   var chip = document.querySelector('.chip[data-day="' + n + '"]');
   if (chip && chip.scrollIntoView) { var row = chip.parentNode; row.scrollLeft = chip.offsetLeft - row.clientWidth / 2 + chip.clientWidth / 2; }
 }
@@ -1010,6 +1127,88 @@ $("days-body").addEventListener("touchend", function (e) {
   var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy; sx = null;
   if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.8) $(dx < 0 ? "day-next" : "day-prev").click();
 }, { passive: true });
+
+
+/* start date: recalculates every day, remembers the choice on this device */
+function applyDates() {
+  var end = dayDate(7);
+  var range = fmt(startDate) + " – " + fmt(end);
+  var iso = toISO(startDate);
+  var isDefault = iso === DEFAULT_START;
+  if ($("trip-when")) $("trip-when").textContent = range;
+  if ($("start-label")) $("start-label").textContent = fmt(startDate);
+  if ($("when-help")) $("when-help").textContent = "Days 1–7 run " + range + ". Saved on this device.";
+  document.querySelectorAll(".start-date").forEach(function (inp) { if (inp.value !== iso) inp.value = iso; });
+  document.querySelectorAll(".start-reset").forEach(function (b) {
+    b.disabled = isDefault;
+    b.title = isDefault ? "Already Friday 25 December 2026" : "Reset to Friday 25 December 2026";
+    b.setAttribute("aria-label", b.title);
+  });
+  document.querySelectorAll("[data-dn]").forEach(function (el) {
+    var n = +el.getAttribute("data-dn");
+    var d = dayDate(n);
+    el.textContent = el.classList.contains("cd") ? WD[d.getDay()] : fmt(d);
+  });
+  document.querySelectorAll("a.grow").forEach(function (a) {
+    var gd = a.querySelector("[data-dn]");
+    if (!gd) return;
+    var b = a.querySelector("b");
+    a.setAttribute("aria-label", "Day " + gd.getAttribute("data-dn") + ", " + gd.textContent + ": " + (b ? b.textContent : ""));
+  });
+  document.querySelectorAll(".chip").forEach(function (c) {
+    c.setAttribute("aria-label", "Day " + c.getAttribute("data-day") + ", " + fmt(dayDate(+c.getAttribute("data-day"))));
+  });
+  document.querySelectorAll("article.day").forEach(function (a) {
+    a.setAttribute("aria-label", "Day " + a.dataset.day + ", " + fmt(dayDate(+a.dataset.day)));
+  });
+  var warns = [];
+  ["chriss", "otway"].forEach(function (id) {
+    var msg = closedMsg(id);
+    document.querySelectorAll('[data-clash="' + id + '"]').forEach(function (el) {
+      el.hidden = !msg;
+      el.textContent = msg;
+    });
+    document.querySelectorAll('[data-clash-tag="' + id + '"]').forEach(function (el) { el.hidden = !msg; });
+    if (msg) warns.push(msg);
+  });
+  var box = $("when-warns");
+  if (box) box.innerHTML = warns.map(function (m) { return '<p class="clash">' + esc(m) + "</p>"; }).join("");
+  var day3 = $("day3-clash");
+  if (day3) {
+    day3.hidden = !warns.length;
+    day3.innerHTML = warns.map(function (m) { return "<p>" + esc(m) + "</p>"; }).join("");
+  }
+  var mini = $("when-warns-days");
+  if (mini) {
+    if (!warns.length || currentDay === 3) { mini.hidden = true; mini.innerHTML = ""; }
+    else {
+      var bits = [];
+      if (closedMsg("chriss")) bits.push("Chris’s dinner");
+      if (closedMsg("otway")) bits.push("Cape Otway");
+      mini.hidden = false;
+      mini.innerHTML = '<a class="clashlink" href="#days-3">' + esc(bits.join(" and ")) + (bits.length > 1 ? " fall" : " falls") + " outside open days. See Day 3.</a>";
+    }
+  }
+  if ($("day-date")) $("day-date").textContent = fmt(dayDate(currentDay));
+}
+function setStart(iso) {
+  var d = parseISO(iso);
+  if (!d) { applyDates(); return; }
+  startDate = d;
+  try {
+    if (toISO(d) === DEFAULT_START) localStorage.removeItem(DATE_KEY);
+    else localStorage.setItem(DATE_KEY, toISO(d));
+  } catch (e) {}
+  applyDates();
+}
+document.querySelectorAll(".start-date").forEach(function (inp) {
+  inp.addEventListener("input", function () { setStart(inp.value); });
+  inp.addEventListener("change", function () { setStart(inp.value); });
+});
+document.querySelectorAll(".start-reset").forEach(function (b) {
+  b.addEventListener("click", function () { setStart(DEFAULT_START); });
+});
+applyDates();
 
 route();
 })();
